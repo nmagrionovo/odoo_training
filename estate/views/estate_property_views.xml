@@ -14,7 +14,11 @@
                         </h1>
                     </group>
                     <group>
+                        <field name="tag_ids" widget="many2many_tags" options="{'no_create':True}"/>
+                    </group>
+                    <group>
                         <group>
+                            <field name="property_type_id"/>
                             <field name="postcode"/>
                             <field name="date_availability"/>
                         </group>
@@ -35,6 +39,28 @@
                                 <field name="garden_area"/>
                             </group>
                         </page>
+                        <page string = "Other info">
+                            <group>
+                                <field name="buyer_id"/>
+                                <field name="salesperson_id"/>
+                            </group>
+                        </page>
+                        <page string="Offers">
+                            <field name="offer_ids">
+                                <list>
+                                    <field name="price"/>
+                                    <field name="partner_id"/>
+                                    <field name="status"/>
+                                </list>
+                                <form string="Offer">
+                                    <group>
+                                        <field name="price"/>
+                                        <field name="partner_id"/>
+                                        <field name="status"/>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
                     </notebook>
                 </sheet>
             </form>
@@ -45,13 +71,14 @@
         <field name="name">estate.property.view.search</field>
         <field name="model">estate.property</field>
         <field name="arch" type="xml">
-            <search string="Filtrii">
+            <search string="Filtri">
                 <field name="name"/>
                 <field name="postcode"/>
                 <field name="expected_price"/>
                 <field name="bedrooms"/>
                 <field name="living_area"/>
                 <field name="facades"/>
+                <field name="property_type_id"/>
                 <filter name="filter_available_properties" string="Immobili disponibili" domain="[('state', 'in', ['new', 'received'])]"/>
                 <separator/>
                 <filter name="filter_new_state" string="New Properties" domain="[('state', '=', 'new')]"/>
@@ -70,8 +97,10 @@
                 <field name="postcode" width="120px"/>
                 <field name="bedrooms" width="100px"/>
                 <field name="living_area" width="110px"/>
+                <field name="property_type_id" width="110px"/>
                 <field name="expected_price" width="150px"/>
                 <field name="selling_price" width="150px"/>
+                <field name="date_availability" width="150px"/>
                 <field name="date_availability" width="150px"/>
             </list>
         </field>
