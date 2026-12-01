@@ -1,9 +1,10 @@
 <odoo>
-    <menuitem id="root_level" name="Test root">
-        <menuitem id="second_level" name="Estate">
-            <menuitem id="third_level" name="Third" action="test_record"/>
+    <menuitem id="root_level" name="Root">
+        <menuitem id="second_level" name="Advertisement" sequence="10">
+            <menuitem id="third_level" name="Third" action="test_record" sequence="10"/>
+            <menuitem id="Offers" name="Offers" action="estate_property_offers_action" sequence="20"/>
         </menuitem>
-       <menuitem id="settings" name="Settings">
+       <menuitem id="settings" name="Settings" sequence="20">
             <menuitem id="estate_property_type_menu" name="Property Types" action="estate_property_type_action"/>
             <menuitem id="estate_property_tag_menu" name="Property Tags" action="estate_property_tag_action"/>
         </menuitem>

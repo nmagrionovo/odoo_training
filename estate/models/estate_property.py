@@ -1,9 +1,5 @@
-from odoo import fields, models
+from odoo import fields, models, api
 from dateutil.relativedelta import relativedelta
-
-
-
-
 
 
 class EstateProperty(models.Model):
@@ -51,3 +47,19 @@ class EstateProperty(models.Model):
     offer_ids = fields.One2many('estate.property.offer', 'property_id')
 
     tag_ids = fields.Many2many('estate.property.tag')
+
+
+    total_area = fields.Float(string='Area totale', compute="_compute_total_area")
+
+    best_price = fields.Float(string="Best Price", compute="_compute_best_price")
+
+    @api.depends("living_area", "garden_area")
+    def _compute_total_area(self):
+        for rec in self:
+            rec.total_area = rec.living_area + rec.garden_area
+
+    @api.depends("offer_ids.price")
+    def _compute_best_price(self):
+        for rec in self:
+            prices = rec.offer_ids.mapped("price")
+            rec.best_price = max(prices, default=0.0)

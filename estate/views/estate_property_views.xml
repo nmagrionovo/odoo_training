@@ -26,6 +26,10 @@
                             <field name="expected_price"/>
                             <field name="selling_price"/>
                         </group>
+                        <group>
+                            <field name="total_area"/>
+                            <field name="best_price"/>
+                        </group>
                     </group>
                     <notebook>
                         <page string = "Description">
@@ -100,6 +104,7 @@
                 <field name="property_type_id" width="110px"/>
                 <field name="expected_price" width="150px"/>
                 <field name="selling_price" width="150px"/>
+                <field name="date_availability" width="150px"/>
                 <field name="date_availability" width="150px"/>
                 <field name="date_availability" width="150px"/>
             </list>
