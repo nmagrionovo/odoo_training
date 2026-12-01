@@ -1,5 +1,6 @@
 from odoo import fields, models, api
 from dateutil.relativedelta import relativedelta
+from odoo import _, api, fields, models
 
 
 class EstateProperty(models.Model):
@@ -63,3 +64,21 @@ class EstateProperty(models.Model):
         for rec in self:
             prices = rec.offer_ids.mapped("price")
             rec.best_price = max(prices, default=0.0)
+
+    @api.onchange("garden")
+    def _onchange_garden(self):
+        for rec in self:
+            if not rec.garden:
+                rec.garden_area = 0
+                rec.garden_orientation = False
+
+    @api.onchange("date_availability")
+    def _onchange_date_availability(self):
+        today = fields.Date.context_today(self)
+        if self.date_availability and self.date_availability < today:
+            return {
+                "warning": {
+                    "title": _("Warning"),
+                    "message": _("The availability date is in the past."),
+                }
+            }
