@@ -6,6 +6,7 @@ from odoo.tools.translate import _
 class Estate0ffer(models.Model):
     _name = "estate.property.offer"
     _description = "Offers made for real estates"
+    _order = "price desc"
 
     _check_price = models.Constraint("CHECK (price > 0)", "The offer price must be greater than zero")
 

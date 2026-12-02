@@ -8,6 +8,7 @@ from odoo.exceptions import ValidationError
 class EstateProperty(models.Model):
     _name = 'estate.property'
     _description = 'Estate Property'
+    _order = "id desc"
 
     visible = fields.Boolean(default=True)
     name = fields.Char(required=True)
