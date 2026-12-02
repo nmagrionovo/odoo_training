@@ -9,4 +9,5 @@ class EstatePropertyType(models.Model):
     )
 
     name = fields.Char(string='Name')
+    property_ids = fields.One2many('estate.property', "property_type_id")
 
