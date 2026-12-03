@@ -4,7 +4,9 @@
         <field name="model">estate.property</field>
         <field name="arch" type="xml">
             <form>
-                 <header>
+                <header>
+                    <button name="action_sold" type="object" string="Sold" invisible="state in ('sold', 'canceled')"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state in ('sold', 'canceled')"/>
                     <field name="state" widget="statusbar" options="{'clickable': '1'}" statusbar_visible="new, accepted"/>
                 </header>
                 <sheet>
@@ -40,8 +42,8 @@
                                 <field name="living_area"/>
                                 <field name="garage"/>
                                 <field name="garden"/>
-                                <field name="garden_area"/>
-                                <field name="garden_orientation" widget="radio"/>
+                                <field name="garden_area" invisible="not garden"/>
+                                <field name="garden_orientation" widget="radio" invisible="not garden"/>
                             </group>
                         </page>
                         <page string = "Other info">
@@ -51,11 +53,11 @@
                             </group>
                         </page>
                         <page string="Offers">
-                            <field name="offer_ids">
-                                <list>
+                            <field name="offer_ids" readonly="state in ('accepted', 'sold', 'canceled')">
+                                <list editable="bottom" decoration-danger="status == 'refused'" decoration-success="status == 'accepted'">
                                     <field name="price"/>
                                     <field name="partner_id"/>
-                                    <field name="status"/>
+                                    <field name="status" column_invisible="True"/>
                                 </list>
                                 <form string="Offer">
                                     <group>
@@ -97,11 +99,15 @@
         <field name="name">estate.property.view.list</field>
         <field name="model">estate.property</field>
         <field name="arch" type="xml">
-            <list>
+            <list decoration-success="state in ('received', 'accepted')"
+                  decoration-bf="state == 'accepted'"
+                  decoration-muted="state == 'sold'">
+                <field name="state" column_invisible="True"/>
                 <field name="name"/>
                 <field name="postcode" width="120px"/>
                 <field name="bedrooms" width="100px"/>
                 <field name="living_area" width="110px"/>
+                <field name="facades" optional="hide"/>
                 <field name="property_type_id" width="110px"/>
                 <field name="expected_price" width="150px"/>
                 <field name="selling_price" width="150px"/>

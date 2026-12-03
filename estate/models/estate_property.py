@@ -2,7 +2,7 @@ from odoo import fields, models, api
 from dateutil.relativedelta import relativedelta
 from odoo import api, fields, models
 from odoo.tools.translate import _
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 
 
 class EstateProperty(models.Model):
@@ -66,6 +66,18 @@ class EstateProperty(models.Model):
     total_area = fields.Float(string='Area totale', compute="_compute_total_area")
 
     best_price = fields.Float(string="Best Price", compute="_compute_best_price")
+
+    def action_sold(self):
+        self.ensure_one()
+        if self.state == "canceled":
+            raise UserError(_("A canceled property cannot be sold."))
+        self.state = "sold"
+
+    def action_cancel(self):
+        self.ensure_one()
+        if self.state == "sold":
+            raise UserError(_("A sold property cannot be canceled."))
+        self.state = "canceled"
 
     @api.depends("living_area", "garden_area")
     def _compute_total_area(self):
