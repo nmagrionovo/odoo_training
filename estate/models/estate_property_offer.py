@@ -56,3 +56,33 @@ class Estate0ffer(models.Model):
     def action_refuse(self):
         self.ensure_one()
         self.status = "refused"
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        Property = self.env["estate.property"]
+        highest_prices = {}
+
+        for vals in vals_list:
+            property_id = vals["property_id"]
+            price = vals["price"]
+
+            if property_id not in highest_prices:
+                property_record = Property.browse(property_id)
+                highest_prices[property_id] = max(
+                    property_record.offer_ids.mapped("price"),
+                    default=0.0,
+                )
+
+            if price < highest_prices[property_id]:
+                raise UserError(_("Offer too low!"))
+
+            highest_prices[property_id] = price
+
+        offers = super().create(vals_list)
+
+        new_properties = offers.mapped("property_id").filtered(
+            lambda property_record: property_record.state == "new"
+        )
+        new_properties.write({"state": "received"})
+
+        return offers

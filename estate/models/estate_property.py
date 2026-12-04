@@ -107,3 +107,10 @@ class EstateProperty(models.Model):
                     "message": _("The availability date is in the past."),
                 }
             }
+    
+    def unlink(self):
+        for property_record in self:
+            if property_record.state not in ('new', 'canceled'):
+                raise UserError(_("Only new or canceled properties can be deleted."))
+
+        return super().unlink()

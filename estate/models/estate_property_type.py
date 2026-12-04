@@ -17,6 +17,21 @@ class EstatePropertyType(models.Model):
 
     sequence = fields.Integer(default=1)
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            self.env["estate.property.tag"].create(
+                {
+                    "name": vals.get("name"),
+                }
+            )
+
+        return super().create(vals_list)
+
+    def unlink(self):
+        self.property_ids.state = "canceled"
+        return super().unlink()
+
     @api.depends("offer_ids")
     def _compute_offer_count(self):
         for property_type in self:
