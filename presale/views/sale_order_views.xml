@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sale_order_view_form_presale" model="ir.ui.view">
+        <field name="name">sale.order.form.presale</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='order_details']/div[label[@for='date_order']][1]" position="before">
+                <field name="presale_id" invisible="not presale_id"/>
+            </xpath>
+            <xpath expr="//header/button[@id='quotation_send_primary']" position="attributes">
+                <attribute name="groups">presale.group_presale_user</attribute>
+            </xpath>
+            <xpath expr="//header/button[@id='quotation_send']" position="attributes">
+                <attribute name="groups">presale.group_presale_user</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="privilege_presales" model="res.groups.privilege">
+        <field name="name">Presales</field>
+        <field name="category_id" ref="base.module_category_sales"/>
+    </record>
+
+    <record id="group_presale_user" model="res.groups">
+        <field name="name">Presale users</field>
+        <field name="privilege_id" ref="privilege_presales"/>
+        <field name="implied_ids" eval="[Command.link(ref('base.group_user'))]"/>
+    </record>
+
+    <record id="presale_order_company_rule" model="ir.rule">
+        <field name="name">Presales in allowed companies</field>
+        <field name="model_id" ref="model_presale_order"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="presale_order_line_company_rule" model="ir.rule">
+        <field name="name">Presale lines in allowed companies</field>
+        <field name="model_id" ref="model_presale_order_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

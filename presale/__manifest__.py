@@ -1,0 +1,20 @@
+{
+    'name': 'Presales',
+    'summary': 'Prepare presales and turn them into draft quotations',
+    'description': 'Manage presales, create draft Sales quotations and notify the presale creator.',
+    'version': '19.0.1.0.0',
+    'author': 'Soluzioni Informatiche',
+    'license': 'LGPL-3',
+    'category': 'Sales/Sales',
+    'depends': ['mail', 'sale'],
+    'data': [
+        'security/presale_security.xml',
+        'security/ir.model.access.csv',
+        'data/ir_sequence.xml',
+        'data/mail_template.xml',
+        'data/ir_cron.xml',
+        'views/presale_order_views.xml',
+        'views/sale_order_views.xml',
+    ],
+    'application': True,
+}
